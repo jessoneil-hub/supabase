@@ -537,6 +537,7 @@ export const Destinations = () => {
 
       <DisablePipelinesDialog
         canConfirm={canConfirmDisable}
+        hasPipelines={hasRegionalPipelines}
         clusters={clustersWithProjectSource}
         open={showDisablePipelinesDialog}
         setOpen={setShowDisablePipelinesDialog}
