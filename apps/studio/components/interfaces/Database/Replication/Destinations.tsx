@@ -162,6 +162,8 @@ export const Destinations = () => {
     canConfirmDisable && hasExternalReplicationSource && !hasMultipleRegions
 
   const isDefaultRegionEnabled = defaultSources?.sources.some(({ name }) => name === projectRef)
+  const requiresEnablementForCreation =
+    isWizardEnabled && hasWizardDestination ? !isDefaultRegionEnabled : replicationNotEnabled
   const canCreate = isSourcesSuccess && !isCreationGateLoading
   const isCheckingPipelineStatus = isCreationGateLoading || (!isSourcesSuccess && !isSourcesError)
   const sourceErrorTitle = checkLocalPipelinesNotSetUp(sourcesError)
@@ -185,7 +187,7 @@ export const Destinations = () => {
 
   const handleAddPipeline = () => {
     if (!canCreate) return
-    if (!isDefaultRegionEnabled) {
+    if (requiresEnablementForCreation) {
       pendingCreationTypeRef.current = 'BigQuery'
       setShowEnablePipelinesDialog(true)
       return
